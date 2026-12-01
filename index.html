@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>E-Commerce Store</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header class="navbar">
+    <nav class="nav-container">
+      <a href="#" class="nav-logo">ShopMart</a>
+
+      <ul class="nav-links" id="nav-filters">
+        <li><button class="active" data-filter="all">All</button></li>
+        <li><button data-filter="tech">Tech & Smart Home</button></li>
+        <li><button data-filter="home">Home & Office</button></li>
+        <li><button data-filter="lifestyle">Lifestyle & Gear</button></li>
+      </ul>
+
+      <div class="nav-actions">
+        <input 
+          type="text" 
+          id="search-input" 
+          class="search-input" 
+          placeholder="Search products..." 
+        />
+        <button id="cart-btn" class="cart-btn">
+          Cart <span id="cart-badge" class="cart-badge">0</span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main class="main-content">
+    <div id="product-grid" class="product-grid"></div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
