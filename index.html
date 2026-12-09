@@ -12,19 +12,24 @@
     <nav class="nav-container">
       <a href="#" class="nav-logo">ShopMart</a>
 
-      <ul class="nav-links" id="nav-filters">
-        <li><button class="active" data-filter="all">All</button></li>
-        <li><button data-filter="tech">Tech & Smart Home</button></li>
-        <li><button data-filter="home">Home & Office</button></li>
-        <li><button data-filter="lifestyle">Lifestyle & Gear</button></li>
-      </ul>
-
       <div class="nav-actions">
-        <input 
-          type="text" 
-          id="search-input" 
-          class="search-input" 
-          placeholder="Search products..." 
+        <select id="category-select" class="nav-select" aria-label="Category">
+          <option value="all">All Categories</option>
+          <option value="home-appliances">Home Appliances</option>
+          <option value="accessories">Accessories</option>
+          <option value="skincare">Skincare</option>
+          <option value="kitchen">Kitchen</option>
+        </select>
+
+        <select id="brand-select" class="nav-select" aria-label="Brand">
+          <option value="all">All Brands</option>
+        </select>
+
+        <input
+          type="text"
+          id="search-input"
+          class="search-input"
+          placeholder="Search products..."
         />
         <button id="cart-btn" class="cart-btn">
           Cart <span id="cart-badge" class="cart-badge">0</span>
@@ -32,6 +37,37 @@
       </div>
     </nav>
   </header>
+
+  <!-- Slider -->
+  <section class="slider" id="slider">
+    <div class="slides" id="slides">
+      <div class="slide slide-1">
+        <div class="slide-content">
+          <h2>Upgrade Your Kitchen</h2>
+          <p>Premium grinders, oils and more at great prices.</p>
+          <button class="slide-btn" data-category="kitchen">Shop Kitchen</button>
+        </div>
+      </div>
+      <div class="slide slide-2">
+        <div class="slide-content">
+          <h2>Glow With Skincare</h2>
+          <p>Hydrating, brightening essentials for every day.</p>
+          <button class="slide-btn" data-category="skincare">Shop Skincare</button>
+        </div>
+      </div>
+      <div class="slide slide-3">
+        <div class="slide-content">
+          <h2>Smart Home Savings</h2>
+          <p>Desks, smart lighting and comfort for your space.</p>
+          <button class="slide-btn" data-category="home-appliances">Shop Home Appliances</button>
+        </div>
+      </div>
+    </div>
+
+    <button class="slider-arrow prev" id="slider-prev" aria-label="Previous slide">&#10094;</button>
+    <button class="slider-arrow next" id="slider-next" aria-label="Next slide">&#10095;</button>
+    <div class="slider-dots" id="slider-dots"></div>
+  </section>
 
   <main class="main-content">
     <div id="product-grid" class="product-grid"></div>
