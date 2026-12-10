@@ -1,78 +1,121 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>E-Commerce Store</title>
-  <link rel="stylesheet" href="style.css" />
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShopEase | Online Shopping</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-  <header class="navbar">
-    <nav class="nav-container">
-      <a href="#" class="nav-logo">ShopMart</a>
+<nav class="navbar">
 
-      <div class="nav-actions">
-        <select id="category-select" class="nav-select" aria-label="Category">
-          <option value="all">All Categories</option>
-          <option value="home-appliances">Home Appliances</option>
-          <option value="accessories">Accessories</option>
-          <option value="skincare">Skincare</option>
-          <option value="kitchen">Kitchen</option>
-        </select>
-
-        <select id="brand-select" class="nav-select" aria-label="Brand">
-          <option value="all">All Brands</option>
-        </select>
-
-        <input
-          type="text"
-          id="search-input"
-          class="search-input"
-          placeholder="Search products..."
-        />
-        <button id="cart-btn" class="cart-btn">
-          Cart <span id="cart-badge" class="cart-badge">0</span>
-        </button>
-      </div>
-    </nav>
-  </header>
-
-  <!-- Slider -->
-  <section class="slider" id="slider">
-    <div class="slides" id="slides">
-      <div class="slide slide-1">
-        <div class="slide-content">
-          <h2>Upgrade Your Kitchen</h2>
-          <p>Premium grinders, oils and more at great prices.</p>
-          <button class="slide-btn" data-category="kitchen">Shop Kitchen</button>
-        </div>
-      </div>
-      <div class="slide slide-2">
-        <div class="slide-content">
-          <h2>Glow With Skincare</h2>
-          <p>Hydrating, brightening essentials for every day.</p>
-          <button class="slide-btn" data-category="skincare">Shop Skincare</button>
-        </div>
-      </div>
-      <div class="slide slide-3">
-        <div class="slide-content">
-          <h2>Smart Home Savings</h2>
-          <p>Desks, smart lighting and comfort for your space.</p>
-          <button class="slide-btn" data-category="home-appliances">Shop Home Appliances</button>
-        </div>
-      </div>
+    <div class="logo">
+        <img src="https://cdn-icons-png.flaticon.com/512/263/263142.png">
+        <h2>ShopEase</h2>
     </div>
 
-    <button class="slider-arrow prev" id="slider-prev" aria-label="Previous slide">&#10094;</button>
-    <button class="slider-arrow next" id="slider-next" aria-label="Next slide">&#10095;</button>
-    <div class="slider-dots" id="slider-dots"></div>
-  </section>
+    <div class="menu">
+        <select id="category">
+            <option value="All">All Categories</option>
+            <option value="Clothing">Clothing</option>
+            <option value="Shoes">Shoes</option>
+            <option value="Electronics">Electronics</option>
+            <option value="Accessories">Accessories</option>
+            <option value="Beauty">Beauty</option>
+            <option value="Home">Home</option>
+        </select>
 
-  <main class="main-content">
-    <div id="product-grid" class="product-grid"></div>
-  </main>
+        <select id="brand">
+            <option value="All">All Brands</option>
+            <option value="Nike">Nike</option>
+            <option value="Adidas">Adidas</option>
+            <option value="Puma">Puma</option>
+            <option value="Samsung">Samsung</option>
+            <option value="Apple">Apple</option>
+            <option value="Sony">Sony</option>
+            <option value="Zara">Zara</option>
+            <option value="Gucci">Gucci</option>
+            <option value="Maybelline">Maybelline</option>
+            <option value="IKEA">IKEA</option>
+        </select>
 
-  <script src="script.js"></script>
+        <input type="text" id="search" placeholder="Search products...">
+
+        <div class="cart">
+            🛒 Cart <span id="cartCount">0</span>
+        </div>
+    </div>
+
+</nav>
+
+<section class="hero">
+    <div>
+        <span class="tag">YOUR STYLE, YOUR CHOICE</span>
+        <h1>Discover Your<br>Favorite Products</h1>
+        <p>Shop the latest trends from your favorite brands.</p>
+        <button onclick="scrollToProducts()">Shop Now →</button>
+    </div>
+</section>
+
+<div class="main-layout">
+
+    <aside class="sidebar">
+
+        <h2>Filters</h2>
+
+        <div class="filter-group">
+            <h3>Categories</h3>
+            <label><input type="radio" name="sideCategory" value="All" checked> All Products</label>
+            <label><input type="radio" name="sideCategory" value="Clothing"> Clothing</label>
+            <label><input type="radio" name="sideCategory" value="Shoes"> Shoes</label>
+            <label><input type="radio" name="sideCategory" value="Electronics"> Electronics</label>
+            <label><input type="radio" name="sideCategory" value="Accessories"> Accessories</label>
+            <label><input type="radio" name="sideCategory" value="Beauty"> Beauty</label>
+            <label><input type="radio" name="sideCategory" value="Home"> Home</label>
+        </div>
+
+        <div class="filter-group">
+            <h3>Maximum Price</h3>
+            <input type="range" id="priceRange"
+                   min="1000" max="200000" step="1000" value="200000">
+            <p>Up to Rs. <span id="priceValue">200000</span></p>
+        </div>
+
+        <button id="resetBtn" class="reset-btn">Reset Filters</button>
+
+    </aside>
+
+    <main class="shop-area" id="productsSection">
+
+        <div class="shop-heading">
+            <div>
+                <h2>Explore Products</h2>
+                <p id="resultCount">Showing products</p>
+            </div>
+
+            <select id="sort">
+                <option value="default">Sort By: Default</option>
+                <option value="low">Price: Low to High</option>
+                <option value="high">Price: High to Low</option>
+                <option value="name">Name: A to Z</option>
+            </select>
+        </div>
+
+        <div class="products" id="productContainer"></div>
+
+    </main>
+
+</div>
+
+<footer>
+    <h2>ShopEase</h2>
+    <p>Your favorite shopping destination.</p>
+    <p>© 2026 ShopEase. All Rights Reserved.</p>
+</footer>
+
+<script src="script.js"></script>
+
 </body>
 </html>
